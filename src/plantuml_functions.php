@@ -29,7 +29,7 @@ function encodep(string $puml): string
 function encode64(string $compressed): string
 {
     $encoded = '';
-    $length = mb_strlen($compressed, '8bit');
+    $length = strlen($compressed);
     for ($i = 0; $i < $length; $i += 3) {
         switch ($length) {
             case $i + 1:
