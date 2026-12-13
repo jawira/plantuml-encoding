@@ -75,6 +75,9 @@ function append3bytes(int $b1, int $b2, int $b3): string
  */
 function encode6bit(int $b): string
 {
+    if ($b < 0) {
+        throw new \InvalidArgumentException("Value must not be negative, $b given.");
+    }
     if ($b < 10) {
         return chr(48 + $b);
     }

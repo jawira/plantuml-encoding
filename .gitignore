@@ -5,3 +5,8 @@
 /bin/composer
 /bin/phing
 /bin/phive
+deleteme*
+/.phpunit.cache
+/.phpunit.result.cache
+/resources/report
+/cobertura.xml

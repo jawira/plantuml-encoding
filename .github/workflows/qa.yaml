@@ -10,8 +10,8 @@ jobs:
   tests:
     strategy:
       matrix:
-        php: ['7.4','8.0','8.1','8.2','8.3','8.4']
-    runs-on: ubuntu-24.04
+        php: [ '8.2','8.3','8.4','8.5' ]
+    runs-on: ubuntu-latest
     steps:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -24,5 +24,11 @@ jobs:
 
       - uses: "ramsey/composer-install@v3"
 
-      - name: Run tests
-        run: phing -longtargets composer:validate tests:run phpstan:analyse
+      - name: Validate composer.json
+        run: phing -longtargets composer:validate
+
+      - name: Static analysis
+        run: phing -longtargets phpstan:analyse
+
+      - name: PHPUnit
+        run: phing -longtargets phpunit:check
