@@ -2,7 +2,7 @@
 <project name="plantuml-encoding" description="Encoding function for PlantUML" default="help" phingVersion="3">
 
   <target name="setup" description="Prepare project for development" depends="composer:install"/>
-  <target name="qa" depends="composer:validate,tests:run,phpstan:analyse"/>
+  <target name="qa" depends="composer:validate,phpunit:check,phpstan:analyse"/>
 
   <target name="composer:install" description="Install for dev">
     <composer command="install">
@@ -24,12 +24,6 @@
     </exec>
   </target>
 
-  <target name="tests:run" description="Run tests">
-    <exec executable="php" checkreturn="true" passthru="true">
-      <arg line="tests/vanilla.php"/>
-    </exec>
-  </target>
-
   <target name="help">
     <uptodate property="uptodate.visualizer" srcfile="build.xml" targetfile="build.svg"/>
     <runtarget target="map"/>
@@ -38,6 +32,19 @@
 
   <target name="map" unless="uptodate.visualizer" description="Create buildfile map">
     <visualizer format="svg"/>
+  </target>
+
+  <target name="phpunit:check" description="Run unitary tests">
+    <exec executable="vendor/bin/phpunit" checkreturn="true" passthru="true">
+      <env key="XDEBUG_MODE" value="coverage"/>
+    </exec>
+  </target>
+
+  <target name="phpunit:testdox" description="Run unitary tests with testdox">
+    <exec executable="vendor/bin/phpunit" checkreturn="true" passthru="true">
+      <env key="XDEBUG_MODE" value="coverage"/>
+      <arg value="--testdox"/>
+    </exec>
   </target>
 
 </project>

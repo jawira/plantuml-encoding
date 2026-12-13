@@ -11,9 +11,9 @@ indent_style = space
 [*.php]
 indent_size = 4
 
-[*.{yml, yaml, neon, xml, xsl, json}]
+[*.{yml,yaml,neon,xml,xsl,json}]
 indent_size = 2
 
-[*.{md, markdown}]
+[*.{md,markdown}]
 max_line_length = 80
 indent_size = 2
