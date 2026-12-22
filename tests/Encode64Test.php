@@ -58,6 +58,7 @@ final class Encode64Test extends TestCase
         $this->assertSame(Reference::encode64($allBytes), encode64($allBytes));
     }
 
+
     public function testMultibyteCharactersAreTreatedAsBytes(): void
     {
         // "é" is 2 bytes in UTF-8, "€" is 3 bytes, "😀" is 4 bytes.
