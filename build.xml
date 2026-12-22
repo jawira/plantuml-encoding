@@ -2,7 +2,7 @@
 <project name="plantuml-encoding" description="Encoding function for PlantUML" default="help" phingVersion="3">
 
   <target name="setup" description="Prepare project for development" depends="composer:install"/>
-  <target name="qa" depends="composer:validate,phpunit:check,phpstan:analyse"/>
+  <target name="qa" depends="composer:validate,phpunit:check,phpstan:check"/>
 
   <target name="composer:install" description="Install for dev">
     <composer command="install">
@@ -16,7 +16,7 @@
     </composer>
   </target>
 
-  <target name="phpstan:analyse" description="Static analysis with PHPStan">
+  <target name="phpstan:check" description="Static analysis with PHPStan">
     <exec executable="vendor/bin/phpstan" checkreturn="true" passthru="true">
       <arg line="--level=max --no-interaction --no-progress --ansi"/>
       <arg value="analyse"/>
