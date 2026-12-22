@@ -10,7 +10,7 @@ jobs:
   tests:
     strategy:
       matrix:
-        php: [ '8.2','8.3','8.4','8.5' ]
+        php: [ '8.2','8.3','8.4','8.5','8.6' ]
     runs-on: ubuntu-latest
     steps:
       - name: Setup PHP
@@ -28,7 +28,7 @@ jobs:
         run: phing -longtargets composer:validate
 
       - name: Static analysis
-        run: phing -longtargets phpstan:analyse
+        run: phing -longtargets phpstan:check
 
       - name: PHPUnit
         run: phing -longtargets phpunit:check

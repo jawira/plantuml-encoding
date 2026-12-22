@@ -36,11 +36,12 @@ final class Append3bytesTest extends TestCase
     }
 
     #[DataProvider('bytesProvider')]
-    public function testMatchesBase64WithPlantUmlAlphabet(int $b1, int $b2, int $b3): void
+    public function testMatchesBase64WithPlantUmlAlphabet(int $b1, int $b2, int $b3, string $expected): void
     {
-        $expected = Reference::encode64(chr($b1) . chr($b2) . chr($b3));
+        $encoded = Reference::encode64(chr($b1) . chr($b2) . chr($b3));
 
-        $this->assertSame($expected, append3bytes($b1, $b2, $b3));
+        $this->assertSame($encoded, append3bytes($b1, $b2, $b3));
+        $this->assertSame($encoded, $expected);
     }
 
     public function testAlwaysReturnsFourCharacters(): void

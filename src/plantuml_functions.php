@@ -23,6 +23,7 @@ function encodep(string $puml): string
 
 /**
  * @param string $compressed Compressed string
+ * @internal
  *
  * @return string Encoded string
  */
@@ -51,6 +52,7 @@ function encode64(string $compressed): string
  * @param int $b1 First byte
  * @param int $b2 Second byte
  * @param int $b3 Third byte
+ * @internal
  *
  * @return string
  */
@@ -70,6 +72,7 @@ function append3bytes(int $b1, int $b2, int $b3): string
 
 /**
  * @param int $b
+ * @internal
  *
  * @return string
  */

@@ -21,9 +21,9 @@
     "ext-zlib": "*"
   },
   "require-dev": {
-    "jawira/skeleton": "^2.34",
-    "phpstan/phpstan": "^2.4",
-    "phpunit/phpunit": "^11.5.58"
+    "jawira/skeleton": "^2.35",
+    "phpstan/phpstan": "^2.4.1",
+    "phpunit/phpunit": "^11.5.58 || ^12.5.50 || ^13.5.4"
   },
   "autoload": {
     "files": [
@@ -37,6 +37,7 @@
   },
   "config": {
     "preferred-install": "dist",
-    "sort-packages": true
+    "sort-packages": true,
+    "platform-check": true
   }
 }
